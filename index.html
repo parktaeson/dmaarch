@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dMA architecture</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home">
+  <section class="hero">
+    <div class="slide on" style="background-image:url('img/hero/hero-1.jpg')"></div>
+    <div class="slide" style="background-image:url('img/hero/hero-2.jpg')"></div>
+    <div class="slide" style="background-image:url('img/hero/hero-3.jpg')"></div>
+    <div class="copy">
+      <h1>d'esign charrette</h1>
+      <div class="bar"></div>
+      <p>We create the best architecture through the process of deep contemplation and reflection.</p>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script>
+    // 배경 슬라이드 페이드 전환
+    const slides = document.querySelectorAll('.hero .slide');
+    let i = 0;
+    setInterval(() => {
+      slides[i].classList.remove('on');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('on');
+    }, 5000);
+  </script>
+</body>
+</html>

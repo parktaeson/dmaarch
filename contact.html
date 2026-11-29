@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | dMA architecture</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <section class="contact">
+      <div class="map">
+        <div id="cmap" class="cmap"><img src="img/contact-map.jpg" alt="오시는 길 약도"></div>
+        <a class="cmap-link" target="_blank" rel="noopener" href="https://map.naver.com/p/search/서울특별시 강남구 논현로75길 7">네이버 지도에서 보기 · 길찾기 ›</a>
+      </div>
+      <div class="info">
+        <h2>CONTACT</h2>
+        <p class="addr-ko">서울특별시 강남구 논현로75길 7, JK빌딩 5층, 06247</p>
+        <dl>
+          <dt>a</dt><dd>JK Bld. 5F, 7 Nonhyeon-ro 75-gil, Gangnam-gu Seoul, S. Korea</dd>
+          <dt>e</dt><dd><a href="mailto:office@dmaarch.co.kr">office@dmaarch.co.kr</a></dd>
+          <dt>t</dt><dd><a href="tel:+8270-4006-4822">+82.070.4006.4822</a></dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <script src="js/main.js"></script>
+  <script src="js/map-data.js"></script>
+  <script>
+    // 사무실 위치 (좌표를 바꾸려면 js/map-data.js 의 OFFICE 수정)
+    if (NAVER_MAP_CLIENT_ID) {
+      const s = document.createElement('script');
+      s.src = `https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${encodeURIComponent(NAVER_MAP_CLIENT_ID)}`;
+      s.onload = () => {
+        const N = naver.maps, el = document.getElementById('cmap');
+        el.innerHTML = '';
+        const pos = new N.LatLng(OFFICE.lat, OFFICE.lng);
+        const map = new N.Map(el, {
+          center: pos, zoom: CONTACT_ZOOM, maxZoom: MAP_MAX_ZOOM, scrollWheel: false,
+          zoomControl: true, zoomControlOptions: { position: N.Position.TOP_RIGHT, style: N.ZoomControlStyle.SMALL },
+          mapDataControl: false, scaleControl: false,
+        });
+        new N.Marker({
+          position: pos, map,
+          icon: {
+            content: '<div class="cmap-pin"><span><b>d\'MA</b></span></div>',
+            size: new N.Size(40, 40), anchor: new N.Point(20, 20),
+          },
+        });
+      };
+      // 지도를 못 불러오면 기존 약도 이미지를 그대로 둠
+      document.head.append(s);
+    }
+  </script>
+</body>
+</html>

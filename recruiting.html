@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recruiting | dMA architecture</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <section class="recruit">
+      <h2>신입 및 경력직 채용</h2>
+      <!-- 정적 사이트용: 전송 시 메일 앱을 엽니다. 서버 폼(Formspree 등)으로 바꾸려면 action만 교체하세요. -->
+      <form id="recruitForm">
+        <input type="text" name="name" placeholder="name" required>
+        <input type="email" name="email" placeholder="e-mail" required>
+        <input class="full" type="text" name="subject" placeholder="subject">
+        <textarea class="full" name="message" placeholder="message"></textarea>
+        <button type="submit">SEND MESSAGE</button>
+        <p class="note" id="note"></p>
+      </form>
+    </section>
+  </main>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('recruitForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const body = `이름: ${f.name.value}\n이메일: ${f.email.value}\n\n${f.message.value}`;
+      location.href = `mailto:office@dmaarch.co.kr?subject=${encodeURIComponent(f.subject.value || '채용 지원')}&body=${encodeURIComponent(body)}`;
+      document.getElementById('note').textContent = '메일 앱이 열립니다.';
+    });
+  </script>
+</body>
+</html>

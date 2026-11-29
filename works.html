@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Works | dMA architecture</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <section class="works">
+      <ul class="filter" id="filter"></ul>
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+  <script src="js/main.js"></script>
+  <script src="js/works-data.js"></script>
+  <script>
+    const CATS = ['All', 'Government', 'Residential', 'Culture', 'Office', 'Education', 'Urban Design', 'Commercial'];
+    const grid = document.getElementById('grid');
+    const filter = document.getElementById('filter');
+
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    grid.innerHTML = WORKS.map((w, i) => `
+      <a class="card" data-cat="${w.cat.join(',')}" href="project.html?id=${i + 1}">
+        <div class="thumb"><img loading="lazy" src="${w.img}" alt="${esc(w.en)}"></div>
+        <div class="meta">
+          <h3>${esc(w.en)}</h3>
+          <p>${[w.ko, ...w.info].filter(Boolean).map(esc).join('<br>')}</p>
+        </div>
+      </a>`).join('');
+
+    filter.innerHTML = CATS.map((c, i) => `<li><a href="javascript:;" class="${i === 0 ? 'active' : ''}">${c}</a></li>`).join('');
+    filter.addEventListener('click', (e) => {
+      const a = e.target.closest('a'); if (!a) return;
+      filter.querySelectorAll('a').forEach(x => x.classList.toggle('active', x === a));
+      const c = a.textContent;
+      grid.querySelectorAll('.card').forEach(card =>
+        card.classList.toggle('hide', c !== 'All' && !card.dataset.cat.split(',').includes(c)));
+    });
+  </script>
+</body>
+</html>

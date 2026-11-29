@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Works | dMA architecture</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <article class="project" id="project"></article>
+  </main>
+  <script src="js/main.js"></script>
+  <script src="js/works-data.js"></script>
+  <script>
+    // project.html?id=1 ~ N  (works-data.js 배열 순서, 1부터)
+    const id = Math.max(1, Math.min(WORKS.length, parseInt(new URLSearchParams(location.search).get('id')) || 1));
+    const w = WORKS[id - 1];
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    document.title = `${w.en} | dMA architecture`;
+    // Works 메뉴 활성 표시
+    document.querySelectorAll('.gnb a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === 'works.html'));
+
+    const sub = (w.subtitle && w.subtitle.length ? w.subtitle : [w.ko, ...w.info]).filter(Boolean);
+    const blocks = (w.blocks || []).map(b => {
+      if (b.type === 'text') return `<div class="p-text">${b.paras.map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
+      if (b.type === 'images') return `<div class="p-imgs cols-${b.cols}">${b.imgs.map(src => `<a href="${src}" class="zoom"><img loading="lazy" src="${src}" alt="${esc(w.en)}"></a>`).join('')}</div>`;
+      if (b.type === 'hr') return '<hr class="p-hr">';
+      return '';
+    }).join('');
+
+    document.getElementById('project').innerHTML = `
+      <nav class="p-nav">
+        <a href="works.html" class="back"><svg viewBox="0 0 16 16" width="14" height="14"><rect x="2" y="3" width="12" height="1"/><rect x="2" y="7" width="12" height="1"/><rect x="2" y="11" width="12" height="1"/></svg> 목록</a>
+        <span class="pn">
+          ${id > 1 ? `<a href="project.html?id=${id - 1}">‹ 이전글</a>` : '<span class="off">‹ 이전글</span>'}
+          ${id < WORKS.length ? `<a href="project.html?id=${id + 1}">다음글 ›</a>` : '<span class="off">다음글 ›</span>'}
+        </span>
+      </nav>
+      <header class="p-head">
+        <h1>${esc(w.en)}</h1>
+        ${sub.map((s, i) => `<p class="${i === 0 && /[가-힣]/.test(s) ? 'ko' : ''}">${esc(s)}</p>`).join('')}
+      </header>
+      ${(w.blocks || []).some(b => b.type === 'images') ? '' : `<div class="p-imgs cols-1"><a href="${w.img}" class="zoom"><img src="${w.img}" alt="${esc(w.en)}"></a></div>`}
+      ${blocks}
+    `;
+
+    // 이미지 클릭 시 크게 보기
+    const box = document.createElement('div');
+    box.className = 'lightbox';
+    box.innerHTML = '<img alt="">';
+    document.body.append(box);
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a.zoom');
+      if (a) { e.preventDefault(); box.querySelector('img').src = a.href; box.classList.add('on'); }
+      else if (e.target.closest('.lightbox')) box.classList.remove('on');
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('on'); });
+  </script>
+</body>
+</html>
