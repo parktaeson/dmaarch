@@ -26,6 +26,7 @@
       if (b.type === 'text') return `<div class="p-text">${b.paras.map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
       if (b.type === 'images') return `<div class="p-imgs cols-${b.cols}">${b.imgs.map(src => `<a href="${src}" class="zoom"><img loading="lazy" src="${src}" alt="${esc(w.en)}"></a>`).join('')}</div>`;
       if (b.type === 'hr') return '<hr class="p-hr">';
+      if (b.type === 'embed') return `<div class="p-embed"><iframe src="${esc(b.src)}" title="${esc(b.title || w.en)}" loading="lazy" scrolling="no"></iframe></div>`;
       return '';
     }).join('');
 
@@ -44,6 +45,20 @@
       ${(w.blocks || []).some(b => b.type === 'images') ? '' : `<div class="p-imgs cols-1"><a href="${w.img}" class="zoom"><img src="${w.img}" alt="${esc(w.en)}"></a></div>`}
       ${blocks}
     `;
+
+    // 삽입한 HTML(iframe): 사이트 폭에 맞추고 높이를 내용에 맞게 자동 조절
+    document.querySelectorAll('.p-embed iframe').forEach(f => {
+      f.addEventListener('load', () => {
+        const d = f.contentDocument;
+        if (!d) return;
+        const st = d.createElement('style');
+        st.textContent = 'html,body{background:#fff!important;overflow:hidden}.wrap{max-width:none!important;padding:0!important}';
+        d.head.append(st);
+        const fit = () => { f.style.height = Math.ceil(d.body.getBoundingClientRect().height) + 'px'; };
+        fit();
+        new ResizeObserver(fit).observe(d.body);
+      });
+    });
 
     // 이미지 클릭 시 크게 보기
     const box = document.createElement('div');

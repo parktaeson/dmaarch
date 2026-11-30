@@ -2,6 +2,7 @@
 // en/ko: 이름, info: 목록 설명 줄, cat: 필터 분류, img: 목록 썸네일
 // subtitle: 상세 페이지 부제 줄, blocks: 상세 페이지 내용 순서
 //   {type:"text", paras:[문단...]} / {type:"images", cols:1|3, imgs:[경로...]} / {type:"hr"}
+//   {type:"embed", src:"embed/파일.html", title:"제목"}  ← 인터랙티브 HTML을 iframe으로 삽입
 const WORKS = [
  {
   "en": "Hongcheon Memorial Park",
@@ -863,6 +864,11 @@ const WORKS = [
     "imgs": [
      "img/works/17-gaebong-youth-housing/01.png"
     ]
+   },
+   {
+    "type": "embed",
+    "src": "embed/plan-walk-29b.html",
+    "title": "도면산책 · 29㎡B 단위세대"
    },
    {
     "type": "hr"
