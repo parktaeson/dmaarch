@@ -866,11 +866,6 @@ const WORKS = [
     ]
    },
    {
-    "type": "embed",
-    "src": "embed/plan-walk-29b.html",
-    "title": "도면산책 · 29㎡B 단위세대"
-   },
-   {
     "type": "hr"
    }
   ]
