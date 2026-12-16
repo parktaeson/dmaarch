@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세류3동 법규검토서</title>
+<meta name="claude:search" content="세류3동 행정복지센터 현상설계 제출용 법규검토서 한 장. 구분·검토내용·관련규정·법적기준·대상여부 및 실제적용 내용 5칸 표와 설계개요, 건폐율·용적률·조경·주차 법정 산정표, 인증·친환경 계획 카드로 구성된 패널. 표를 복사해 일러스트나 엑셀에 붙여 넣을 수 있다.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9ebef,#11141a);--paper:light-dark(#ffffff,#1a1e26);--ink:light-dark(#1b1d22,#e6e8ec);--mute:light-dark(#666b75,#9aa0ab);--line:light-dark(#c9ccd2,#384050);--head:light-dark(#eef0f3,#232934);--acc:#1f4fa3;--red:#d4232e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+.top{max-width:1500px;margin:0 auto;padding:16px max(16px,2vw) 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.top p{margin:0;flex:1;font-size:14px;color:var(--mute);min-width:240px}
+button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto;padding:16px max(16px,2vw) 24px}
+.sheet{width:1460px;margin:0 auto;background:var(--paper);padding:34px 40px 26px;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+.crumb{font-size:13px;color:var(--mute);margin:0}
+h1{font-size:30px;line-height:1.15;margin:6px 0 4px;font-weight:700;letter-spacing:-.5px}
+.sub{margin:0 0 18px;font-size:14px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:26px;align-items:start}
+h2{font-size:17px;margin:0 0 8px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{font-size:13px;font-weight:400;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.4;table-layout:fixed}
+th{background:var(--head);font-weight:500;padding:7px 6px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:4px 7px;vertical-align:middle}
+td.g{text-align:center;font-weight:700;border-right:1px solid var(--line);background:light-dark(#fafbfc,#1d222b)}
+td.t{text-align:center}
+td.l{text-align:center;color:light-dark(#333,#c8ccd3)}
+td.s{color:light-dark(#333,#c8ccd3)}
+td.a{text-align:center}
+td.a b{color:var(--acc);font-weight:700}
+td.a.na{color:var(--mute)}
+tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+.kv td{padding:6px 8px}
+.kv td:first-child{background:var(--head);width:78px;text-align:center;font-weight:500}
+.calc{margin-top:18px}
+.calc td{text-align:center}
+.calc td.k{font-weight:700;background:var(--head)}
+.calc td.v{font-size:17px;font-weight:700;color:var(--acc)}
+.calc td.f{font-size:12.5px;color:var(--mute);text-align:left}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.card{border:1px solid var(--line);border-top:3px solid var(--acc);padding:9px 11px}
+.card b{display:block;font-size:14px}
+.card span{font-size:13px;color:light-dark(#444,#c2c6cd)}
+.pg{text-align:center;font-size:13px;color:var(--mute);margin-top:16px}
+.memo{max-width:1460px;margin:0 auto 40px;padding:0 max(16px,2vw)}
+.memo h3{font-size:18px;margin:8px 0 8px}
+.memo ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.memo li b{color:var(--red)}
+.note{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="top">
+  <p>세류3동 행정복지센터 설계공모지침서를 기준으로 작성한 제출용 법규검토서입니다. 조회 기준일 2026-12-16 현행 법령·수원시 조례. 판이 넓어 좌우로 스크롤됩니다.</p>
+  <button class="pri" id="copy">표 복사 (일러스트·엑셀용)</button>
+  <span class="note" id="msg" role="status"></span>
+</div>
+
+<div class="scroll"><div class="sheet">
+  <p class="crumb">[기타계획 | 법규검토서]</p>
+  <h1>관련 법규 검토를 통한 실현성 확보 계획</h1>
+  <p class="sub">제2종일반주거지역 · 업무시설(공공업무시설) · 지하1층 / 지상4층 · 연면적 2,910㎡ 기준 검토</p>
+  <div class="cols">
+    <div>
+      <h2>관련법규 검토서</h2>
+      <table id="law">
+        <colgroup><col style="width:64px"><col style="width:128px"><col style="width:150px"><col><col style="width:200px"></colgroup>
+        <thead><tr><th>구 분</th><th>검토내용</th><th>관련규정</th><th>법적기준</th><th>대상여부 및 실제적용 내용</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+    <div>
+      <h2>설계개요</h2>
+      <table class="kv"><tbody>
+        <tr><td>사업명</td><td>세류3동 행정복지센터 건립</td></tr>
+        <tr><td>대지위치</td><td>경기도 수원시 권선구 세류동 476-11번지 외 4필지</td></tr>
+        <tr><td>지역지구</td><td>제2종일반주거지역, 시가지경관지구(일반), 상대보호구역, 중점경관관리구역(능행차로)</td></tr>
+        <tr><td>대지면적</td><td>2,958.90㎡ (청사 1,601.00㎡ · 어린이집 존치 1,357.90㎡)</td></tr>
+        <tr><td>연면적</td><td>2,910㎡ (±3%, 3,000㎡ 이하 · 지하주차장 570㎡ 포함)</td></tr>
+        <tr><td>용도</td><td>업무시설(공공업무시설)</td></tr>
+        <tr><td>규모</td><td>지하 1층 / 지상 3~4층</td></tr>
+      </tbody></table>
+
+      <h2 class="calc" style="margin-top:20px">법정 산정표 <small>대지 전체(어린이집 포함) 기준</small></h2>
+      <table class="calc"><colgroup><col style="width:60px"><col style="width:92px"><col></colgroup><tbody>
+        <tr><td class="k">건폐율</td><td class="v">1,288㎡</td><td class="f">2,958.9㎡ × 60% − 어린이집 486.49㎡ = 청사 건축면적 상한</td></tr>
+        <tr><td class="k">용적률</td><td class="v">약 109%</td><td class="f">(지상 약 2,340㎡ + 어린이집 884.50㎡) ÷ 2,958.9㎡ — 법정 250% 이하</td></tr>
+        <tr><td class="k">조 경</td><td class="v">443.8㎡</td><td class="f">2,958.9㎡ × 15% 이상 · 옥상조경은 2/3 산입(법정의 50% 한도)</td></tr>
+        <tr><td class="k">주 차</td><td class="v">16대</td><td class="f">(2,910 − 570)㎡ ÷ 150㎡ = 15.6 → 16대 (장애인 1대 포함)</td></tr>
+        <tr><td class="k">일 조</td><td class="v">h/2</td><td class="f">정북 10m 이하 1.5m · 10~17m 5m · 17m 초과 높이의 1/2 이상</td></tr>
+      </tbody></table>
+
+      <h2 style="margin-top:20px">인증 및 친환경 계획</h2>
+      <div class="cards">
+        <div class="card"><b>제로에너지건축물 4등급↑</b><span>녹색건축법 제17조 · 지침 요구</span></div>
+        <div class="card"><b>BF 인증 일반등급↑</b><span>장애인등편의법 제10조의2 · 공공건물 의무</span></div>
+        <div class="card"><b>녹색건축 그린4등급↑</b><span>지침 요구 (법정 의무 3,000㎡ 미만)</span></div>
+        <div class="card"><b>신재생에너지 공급의무</b><span>신재생에너지법 제12조 · 벽면 BIPV 계획</span></div>
+        <div class="card"><b>에너지절약계획서</b><span>녹색건축법 제14조 · 연면적 500㎡↑</span></div>
+        <div class="card"><b>범죄예방 · 유니버설 디자인</b><span>CCTV·가로등, 화장실 출입구 분리, 무단차 진입</span></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<section class="memo">
+  <h3>제출 전 확인 메모 (판에는 들어가지 않음)</h3>
+  <ul>
+    <li><b>수원시 주차장 조례 별표2</b>: 업무시설 기준을 국가 기준(150㎡당 1대)보다 강화했는지 확인 — 조례 별표는 법령 조회 도구로 본문 확인 불가</li>
+    <li><b>수원시 건축 조례 별표3</b>: 대지 안의 공지 이격거리 (국가 범위: 건축선 1~6m, 인접대지 0.5~6m)</li>
+    <li><b>경관지구·중점경관관리구역</b>: 수원시 도시계획 조례의 시가지경관지구 건축제한(높이 등), 경관심의 대상 여부</li>
+    <li><b>정북 인접대지 용도지역</b>과 <b>정조로 너비</b>: 일조 이격 적용 여부(영 제86조② 예외)와 가각전제</li>
+    <li><b>지구단위계획</b>: 지침서에 언급 없음 → 토지이음(eum.go.kr)에서 구역 여부 확인</li>
+    <li>존치 어린이집 부설주차장은 공유 불가(지침 5.9) → 청사 16대는 따로 확보 · 지침 "가능한 많이 확보"</li>
+    <li>지침서 p.5 "청사부지 1.601㎡"는 1,601㎡의 오타로 보임</li>
+  </ul>
+  <p class="note">"대상여부 및 실제적용 내용" 칸은 공모 단계의 계획 방향입니다. 설계안이 정해지면 계획 건폐율·용적률·주차대수 실제 값으로 바꿔 넣으세요.</p>
+</section>
+
+<script>
+{
+const R=[
+["대지 및\n도로",[
+ ["대지의 안전 등","「건축법」 제40조","· ①대지는 인접한 도로면보다 낮아서는 아니 된다. 다만, 대지의 배수에 지장이 없거나 건축물의 용도상 방습의 필요가 없는 경우... 이하 생략","적용","정조로·세권로 레벨 이상, 우수 배수시설 설치"],
+ ["대지와 도로의 관계","「건축법」 제44조\n영 제28조","· 대지는 도로에 2미터 이상 접할 것. 연면적 합계 2천제곱미터 이상은 너비 6미터 이상 도로에 4미터 이상 접할 것","적용","정조로·세권로 2면 접도"],
+ ["대지의 조경","「건축법」 제42조\n수원시 건축 조례 제31조","· 연면적 합계 2,000㎡ 이상 5,000㎡ 미만 : 대지면적의 15% 이상\n· 지상 조경면적은 2개소 이내 (조례 제32조)","적용","대지면적의 15% 이상 (443.8㎡ 이상) 계획\n옥상 휴게정원 조성"],
+ ["건축선의 지정","「건축법」 제46조\n영 제31조","· 소요너비 미달 도로는 중심선에서 소요너비 1/2 후퇴\n· 도로 모퉁이 가각전제","적용","정조로·세권로 교차부 가각전제 반영"],
+ ["건축선에 따른 건축제한","「건축법」 제47조","· ①건축물과 담장은 건축선의 수직면(垂直面)을 넘어서는 아니 된다. 다만, 지표(地表) 아래 부분은 그러하지 아니하다... 이하 생략","적용","건축선 내 배치, 4.5m 이하 출입문 내부 개폐"],
+ ["공개 공지의 확보","「건축법」 제43조\n수원시 건축 조례 제33조","· 바닥면적 합계 5천제곱미터 이상 업무시설 등 ; 해당사항 없음","해당없음","연면적 2,910㎡"]]],
+["피난시설",[
+ ["직통계단의 설치","「건축법」 제49조\n영 제34조","· 피난층 외의 층에서 보행거리 30m 이하 (주요구조부 내화구조 50m 이하)\n· 직통계단 2개소 : 3층 이상의 층으로 거실 바닥면적 합계 400㎡ 이상","적용","직통계단 2개소 계획\n보행거리 50m 이하"],
+ ["직통계단 간 이격","피난·방화구조 규칙 제8조","· 출입구 간 직선거리는 평면 최대 대각선 거리의 1/2 이상 (스프링클러 설치 시 1/3 이상)","적용","최대 대각선 1/2 이상 이격 배치"],
+ ["피난·특별피난계단의 설치","「건축법」 제49조\n영 제35조","· 5층 이상 또는 지하 2층 이하인 층 ; 해당사항 없음","해당없음","지하 1층 / 지상 4층"],
+ ["관람석 등으로부터의 출구","「건축법」 제49조\n영 제38조","· 문화 및 집회시설 등 관람석·집회실 출구 기준 ; 해당사항 없음","해당없음","대회의실(330㎡) 출구 2개소 계획"],
+ ["건축물 바깥쪽으로의 출구","「건축법」 제49조\n영 제39조","· 피난층 계단에서 옥외 출구까지 보행거리 30m(내화 50m) 이하... 이하 생략","적용","주출입구 무단차, 옥외 출구 기준 이내"],
+ ["옥상광장 등의 설치","「건축법 시행령」 제40조","· ①옥상광장 또는 2층 이상인 층에 있는 노대등의 주위에는 높이 1.2미터 이상의 난간을 설치하여야 한다... 이하 생략","적용","옥상 휴게정원 난간 1.2m 이상"],
+ ["방화구획 등의 설치","「건축법」 제49조\n영 제46조","· ①주요구조부가 내화구조 또는 불연재료로 된 건축물로서 연면적이 1천 제곱미터를 넘는 것... 이하 생략","적용","층별 방화구획, 지하주차장 별도 구획"],
+ ["계단 및 복도의 설치","「건축법」 제49조\n영 제48조","· 연면적 200제곱미터를 초과하는 건축물에 설치하는 계단 및 복도는 국토교통부령으로... 이하 생략","적용","계단 유효너비 120cm 이상"],
+ ["거실의 반자·채광·환기","「건축법」 제49조\n영 제50조·제51조","· 반자높이 2.1m 이상, 채광 창문 거실 바닥면적 1/10, 환기 창문 1/20 이상","적용","대회의실 천장고 3.9m 이상 (지침)"],
+ ["승강기","「건축법」 제64조\n영 제89조·제90조","· 6층 이상으로 연면적 2천㎡ 이상 승용승강기, 높이 31m 초과 비상용승강기 ; 해당사항 없음","해당없음","BF 인증 위해 장애인용 승강기 설치"]]],
+["내화구조",[
+ ["건축물의 내화구조","「건축법」 제50조\n영 제56조","· ①문화 및 집회시설, 의료시설, 공동주택 등 대통령령으로 정하는 건축물은... 이하 생략","적용","주요구조부 내화구조"],
+ ["대규모 건축물의 방화벽 등","「건축법」 제50조\n영 제57조","· ①연면적 1천 제곱미터 이상인 건축물은 방화벽으로 구획하되... 이하 생략","적용","주요구조부 내화구조로 적용 제외"],
+ ["방화지구 안의 건축물","「건축법」 제51조","· 방화지구 내 기준 ; 해당사항 없음","해당없음","방화지구 아님"]]],
+["건축재료",[
+ ["건축물의 내부 마감재료","「건축법」 제52조\n영 제61조①","· 공동주택, 문화 및 집회시설, 업무시설 중 오피스텔 등 대통령령으로 정하는 용도 ; 해당사항 없음","해당없음","거실 준불연 이상 적용 (권장)"],
+ ["건축물의 외벽 마감재료","「건축법」 제52조\n영 제61조②","· 3층 이상 또는 높이 9미터 이상인 건축물의 외벽 마감재료는 방화에 지장이 없는 재료... 이하 생략","적용","외벽 준불연 이상, 화재확산방지구조"]]],
+["지 하 층",[
+ ["지하층 구조","「건축법」 제53조","· ①건축물에 설치하는 지하층의 구조 및 설비는 국토교통부령으로 정하는 기준에 맞게... 이하 생략","적용","지하주차장 (거실 없음)"]]],
+["건 폐 율\n용 적 률",[
+ ["건축물의 건폐율","「국토계획법」 제77조\n수원시 도시계획 조례","· 제2종일반주거지역 : 60% 이하","적용","청사 건축면적 1,288㎡ 이하\n(어린이집 486.49㎡ 포함 60% 이하)"],
+ ["건축물의 용적률","「국토계획법」 제78조\n수원시 도시계획 조례","· 제2종일반주거지역 : 250% 이하","적용","계획 용적률 약 109%\n(어린이집 884.50㎡ 포함)"]]],
+["대지 안의\n공지",[
+ ["건축선·인접대지경계선 이격","「건축법」 제58조\n수원시 건축 조례 제37조","· 건축선 및 인접 대지경계선으로부터 건축물까지 띄워야 하는 거리는 조례 별표 3과 같다","적용","조례 별표3 이격거리 확보"]]],
+["높이제한",[
+ ["건축물의 높이제한","「건축법」 제60조","· 가로구역별 최고높이 ; 시가지경관지구 높이 기준 확인","적용","경관지구 기준 내 지상 4층"],
+ ["일조 등의 확보를 위한 높이제한","「건축법」 제61조","· 정북방향 인접 대지경계선으로부터 높이 10m 이하 1.5m 이상, 10m 초과 17m 이하 5m 이상, 17m 초과 높이의 1/2 이상","적용","정북방향 이격거리 확보\n상부층 셋백 계획"]]],
+["도시설계\n경  관",[
+ ["지구단위계획에의 적합 여부","「국토계획법」 제49조~제54조","· 지구단위계획구역 ; 해당사항 없음 (지침서 기준)","해당없음","토지이음 구역 여부 확인"],
+ ["경관지구·중점경관관리구역","「국토계획법」 제37조\n「경관법」, 수원시 경관 조례","· 시가지경관지구(일반), 능행차로 역사문화 중점경관관리구역","적용","2030 수원시 경관계획 반영\n주변 경관과 조화된 외관"],
+ ["교육환경보호구역","「교육환경법」 제9조","· 상대보호구역 내 금지시설 ; 해당사항 없음","해당없음","업무시설"]]],
+["주 차",[
+ ["부설주차장의 설치","「주차장법」 제19조\n영 별표1, 수원시 주차장 조례","· 업무시설 : 시설면적 150㎡당 1대 (시설면적/150㎡)","적용","(2,910−570)/150 = 15.6 → 16대 이상\n가능한 많이 확보 (지침)"],
+ ["장애인 전용주차구획","「주차장법 시행령」 별표1 비고10\n「장애인등편의법」","· 부설주차장 주차대수의 2~4% 범위에서 조례로 정하는 비율 이상","적용","1대 이상, 주출입구 인접 배치"],
+ ["환경친화적 자동차 전용구역","「친환경자동차법 시행령」 제18조의5","· 총주차대수 50대 이상 시설 ; 해당사항 없음","해당없음","총 16대"],
+ ["자전거 주차장","「자전거법 시행령」 별표1","· 업무시설 : 자동차 주차대수의 20% (5대 미만 제외) ; 해당사항 없음","해당없음","산정 3.2대 (5대 미만)"]]],
+["장애인\n편의시설",[
+ ["관계 법령에 따라 의무적으로 설치하는 시설","「장애인등편의법」 제7조\n제10조의2","· 공공건물 및 공중이용시설로 편의시설 설치 및 BF 인증 대상","적용","BF 인증 일반등급 이상"]]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const br=s=>esc(s).replace(/\n/g,"<br>");
+document.getElementById("tb").innerHTML=R.map(([g,rows])=>rows.map((r,i)=>`<tr>${i?"":`<td class="g" rowspan="${rows.length}">${br(g)}</td>`}<td class="t">${br(r[0])}</td><td class="l">${br(r[1])}</td><td class="s">${br(r[2])}</td><td class="a${r[3]==="해당없음"?" na":""}"><b>${esc(r[3])}</b><br>${br(r[4])}</td></tr>`).join("")).join("");
+document.getElementById("copy").addEventListener("click",async()=>{
+  const c=s=>String(s).replace(/\t/g," ").replace(/\n/g," ");
+  const tsv=["구분\t검토내용\t관련규정\t법적기준\t대상여부 및 실제적용 내용",...R.flatMap(([g,rows])=>rows.map(r=>[g,r[0],r[1],r[2],r[3]+" — "+r[4]].map(c).join("\t")))].join("\n");
+  try{await navigator.clipboard.writeText(tsv);document.getElementById("msg").textContent="복사했습니다."}catch(e){document.getElementById("msg").textContent="복사가 허용되지 않았습니다."}
+});
+}
+</script>
+</body>
+</html>
