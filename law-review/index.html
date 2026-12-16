@@ -121,7 +121,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 <section class="band up"><div class="wrap">
   <div class="steps"><span class="on" id="st1">1 지침서 올리기</span><span id="st2">2 개요 파악</span><span id="st3">3 법규 판단</span></div>
   <div class="drop" id="drop">
-    <p><b>공모 지침서 PDF</b>를 끌어다 놓거나 선택하세요. 지구단위계획 결정도서·시행지침 PDF가 있으면 함께 올리면 지구단위계획 지침까지 반영합니다.</p>
+    <p><b>공모 지침서 PDF</b>를 끌어다 놓거나 선택하세요. 지구단위계획 결정도서·시행지침, 지자체 조례 별표(주차장 조례 별표 등) PDF가 있으면 함께 올리세요. 법령 조회 도구로는 조례 별표 본문을 볼 수 없어서, 올려주신 자료를 우선 반영합니다.</p>
     <label class="filebtn"><input type="file" id="pdfs" accept="application/pdf,.pdf" multiple>PDF 선택</label>
     <ul id="flist" class="flist"></ul>
     <div class="tools" style="margin:12px 0 0"><button type="button" class="pri" id="go" disabled>지침서 분석 시작</button><span class="note" id="goMsg" role="status"></span></div>
@@ -229,6 +229,11 @@ const ZONES={"제1종전용주거지역":[50,100],"제2종전용주거지역":[5
 const USES=["업무시설","교육연구시설","문화 및 집회시설","제1종 근린생활시설","제2종 근린생활시설","노유자시설","의료시설","판매시설","공동주택","숙박시설","종교시설","운동시설","수련시설","기타"];
 const SAMPLE={name:"○○동 복합공공청사 (예시)",city:"인천광역시",zone:"준주거지역",dupd:"○○지구 지구단위계획",use:"업무시설",pub:true,spr:true,fz:false,site:"3200",bA:"1914",gA:"4387",gB:"1200",fA:"4",fB:"1",h:"19.8",land:"699",bcrL:"60",farL:"500",landL:"15",pkPer:"150",pkArea:"",pk:"42",pkDis:"2",pkExt:"12",pkEco:"3",pkCmp:"4",bike:"5"};
 const KEYS=Object.keys(SAMPLE), BOOL=["pub","spr","fz"];
+/* 조회 도구로 본문이 안 나오는 조례 별표 값 — 사용자가 원문으로 확인한 것만 넣는다 */
+const KNOWN=[
+ {city:"수원",item:"부설주차장",use:"업무시설",rule:"시설면적 100㎡당 1대",pkPer:100,src:"수원시 주차장 조례 제14조 별표2 (사용자 원문 확인, 2026-12)"}
+];
+const knownFor=(city,use)=>KNOWN.filter(k=>(city||"").includes(k.city)&&(!use||!k.use||k.use===use));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=(n,d=2)=>isFinite(n)?(+n.toFixed(d)).toLocaleString("ko-KR"):"–";
@@ -486,7 +491,7 @@ async function lawTools(log){
 
 function showBrief(r){
   const pj=r.project||{};
-  const F=[["사업명",pj.name],["대지위치",pj.address],["지자체",pj.city],["용도지역",pj.zone],["지구단위계획",pj.dupd],["주용도",pj.use],["대지면적",pj.site&&fmt(pj.site)+"㎡"],["연면적",pj.gfa&&fmt(pj.gfa)+"㎡"],["층수",(pj.fA?"지상 "+pj.fA+"층":"")+(pj.fB?" 지하 "+pj.fB+"층":"")],["높이",pj.h&&pj.h+"m"],["건폐율 한도",pj.bcrL&&pj.bcrL+"%"],["용적률 한도",pj.farL&&pj.farL+"%"]];
+  const F=[["사업명",pj.name],["대지위치",pj.address],["지자체",pj.city],["용도지역",pj.zone],["지구단위계획",pj.dupd],["주용도",pj.use],["대지면적",pj.site&&fmt(pj.site)+"㎡"],["연면적",pj.gfa&&fmt(pj.gfa)+"㎡"],["층수",(pj.fA?"지상 "+pj.fA+"층":"")+(pj.fB?" 지하 "+pj.fB+"층":"")],["높이",pj.h&&pj.h+"m"],["건폐율 한도",pj.bcrL&&pj.bcrL+"%"],["용적률 한도",pj.farL&&pj.farL+"%"],["주차장 면적",pj.parkArea&&fmt(pj.parkArea)+"㎡"]];
   $("facts").innerHTML=F.map(([k,v])=>`<div>${k}<b>${esc(v||"지침서에 없음")}</b></div>`).join("");
   const g=[...(r.guide||[]).map(x=>({...x,k:"지침서"})),...(r.dupdRules||[]).map(x=>({...x,k:"지구단위"})),...(r.missing||[]).map(x=>({topic:x,text:"지침서에서 찾지 못함 — 직접 입력하세요",k:"없음"}))];
   $("guide").innerHTML=g.map(x=>`<li><span class="tag ${x.k==="없음"?"t-확인필요":"t-해당"}">${esc(x.k)}</span><span><b>${esc(x.topic||x.item||"")}</b> — ${esc(x.text||x.rule||"")}${x.page?` <span class="note">(${esc(x.page)})</span>`:""}</span></li>`).join("");
@@ -501,6 +506,8 @@ function applyProject(pj){
   if(typeof pj.pub==="boolean")set("pub",pj.pub);
   if(pj.gA)set("gA",pj.gA);else if(pj.gfa)set("gA",num(pj.gfa)-num(pj.gB||0));
   if(pj.land)set("land",pj.land);
+  if(pj.parkArea&&(pj.gfa||pj.gA))set("pkArea",Math.round((num(pj.gfa)||num(pj.gA)+num(pj.gB))-num(pj.parkArea)));
+  knownFor(state.v.city,state.v.use).forEach(k=>{if(k.pkPer)set("pkPer",k.pkPer)});
   state.ov={};save();fill();render();
 }
 function showAns(r){
@@ -509,7 +516,7 @@ function showAns(r){
   $("cards").innerHTML=(r.answers||[]).map(a=>`<div class="card"><h3>${esc(a.title)}</h3><p class="v">${esc(a.verdict)}</p>${a.detail?`<p>${esc(a.detail)}</p>`:""}${a.calc?`<div class="calc">${esc(a.calc)}</div>`:""}${a.check?`<p class="chk">확인 필요: ${esc(a.check)}</p>`:""}${(a.basis||[]).length?`<ul>${a.basis.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}</div>`).join("");
   $("ans").hidden=false;
   [["pk","total"],["pkDis","disabled"],["pkEco","ev"],["pkExt","ext"],["bike","bike"]].forEach(([k,j])=>{if(pk[j]!=null&&isFinite(num(pk[j]))&&!num(state.v[k]))state.v[k]=String(num(pk[j]))});
-  const u=r.formUpdate||{};["landL","pkPer","bcrL","farL"].forEach(k=>{if(u[k]!=null&&isFinite(num(u[k]))&&num(u[k])>0)state.v[k]=String(u[k])});
+  const u=r.formUpdate||{},kn=knownFor(state.v.city,state.v.use);["landL","pkPer","bcrL","farL"].forEach(k=>{if(k==="pkPer"&&kn.some(x=>x.pkPer))return;if(u[k]!=null&&isFinite(num(u[k]))&&num(u[k])>0)state.v[k]=String(u[k])});
   save();fill();render();
 }
 
@@ -525,7 +532,7 @@ $("go").addEventListener("click",async()=>{
     const exPrompt=`다음은 한국 건축 현상설계 공모 지침서(및 지구단위계획 자료) 발췌입니다. [파일 p.쪽] 표시가 출처입니다.
 설계개요를 뽑으세요. 지침서에 없는 값은 null로 두고 추측하지 마세요. 숫자는 단위 없이 숫자만.
 JSON만 답하세요:
-{"project":{"name":"사업명","address":"대지위치","city":"조례를 찾을 지자체명(시·군·구, 광역시는 광역시명)","zone":"용도지역(예: 제2종일반주거지역)","dupd":"지구단위계획명과 획지/블록(없으면 null)","use":"${USES.join("|")} 중 하나","pub":true/false(발주처가 공공기관이면 true),"site":대지면적,"gfa":연면적 합계(목표·상한),"gA":지상연면적,"gB":지하연면적,"fA":지상층수,"fB":지하층수,"h":최고높이m,"bcrL":건폐율 한도%,"farL":용적률 한도%,"land":null},
+{"project":{"name":"사업명","address":"대지위치","city":"조례를 찾을 지자체명(시·군·구, 광역시는 광역시명)","zone":"용도지역(예: 제2종일반주거지역)","dupd":"지구단위계획명과 획지/블록(없으면 null)","use":"${USES.join("|")} 중 하나","pub":true/false(발주처가 공공기관이면 true),"site":대지면적,"gfa":연면적 합계(목표·상한),"gA":지상연면적,"gB":지하연면적,"fA":지상층수,"fB":지하층수,"h":최고높이m,"bcrL":건폐율 한도%,"farL":용적률 한도%,"parkArea":연면적에 포함된 주차장 면적(지하주차장 등, 없으면 null),"land":null},
 "guide":[{"topic":"주차/조경/높이/건축선/인증/에너지 등","text":"지침서가 요구하는 내용","page":"파일 p.쪽"}],
 "dupdRules":[{"item":"건축한계선/높이/용도/색채/공공보행통로 등","rule":"지구단위계획 지침 내용","page":"파일 p.쪽"}],
 "missing":["지침서에서 찾지 못한 핵심 항목"]}
@@ -542,6 +549,8 @@ ${picked}`;
 지침서 요구사항: ${JSON.stringify(ex.guide||[])}
 지구단위계획 지침(업로드 자료에서 발췌): ${JSON.stringify(ex.dupdRules||[])}
 페이지 자동 계산값(참고): ${JSON.stringify({연면적:p.gfa,건폐율:p.bcr,용적률:p.far})}
+사용자가 원문으로 확인한 조례 별표 값(조회 결과보다 우선 적용): ${JSON.stringify(knownFor(ex.project?.city||state.v.city,ex.project?.use||state.v.use))}
+업로드 자료에 조례 별표가 들어 있으면 그 내용도 국가 기준보다 우선 적용하고 출처를 밝히세요.
 질문(이 순서로 answers에 하나씩):
 1 직통계단 2개소 필요 여부 (건축법 시행령 제34조, 용도·층·거실면적 기준. 거실면적을 모르면 층당 바닥면적으로 추정하고 가정 명시)
 2 피난계단·특별피난계단·피난안전구역 (시행령 제35조, 제34조), 비상용 승강기(높이 31m)
@@ -577,6 +586,7 @@ function ctxText(){
   const p=calc();
   return `[프로젝트 현재 값] ${JSON.stringify({사업명:p.name,지자체:p.city,용도지역:p.zone,지구단위계획:p.dupd||"없음",용도:p.use,공공:p.pub,스프링클러:p.spr,대지면적:p.site,건축면적:p.bA,지상연면적:p.gA,지하연면적:p.gB,지상층:p.fA,지하층:p.fB,높이:p.h,조경면적:p.land,건폐율:+p.bcr.toFixed(2),용적률:+p.far.toFixed(2),건폐율한도:p.bcrL,용적률한도:p.farL,조경기준:p.landL,"주차기준(㎡당1대)":p.pkPer,법정주차:p.pkReq,계획주차:p.pk,장애인:p.pkDis,전기차:p.pkEco,확장형:p.pkExt,자전거:p.bike})}
 [지침서 개요] ${JSON.stringify(state.brief||"분석 안 함")}
+[사용자가 확인한 조례 별표 값 — 우선 적용] ${JSON.stringify(knownFor(p.city,p.use))}
 [이전 법규 판단] ${JSON.stringify(state.judge?.answers?.map(a=>({title:a.title,verdict:a.verdict,check:a.check}))||"없음")}
 [검토표에서 확인필요·부적합] ${JSON.stringify(rows.filter(r=>r.s==="확인필요"||r.s==="부적합").map(r=>r.t+": "+r.s+" — "+r.txt))}`;
 }
